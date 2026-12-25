@@ -52,15 +52,11 @@ Replace any with specific types or unknown with type guards.
 Validation: build compiles with noImplicitAny (if enabled) or significantly fewer grep hits.
 Progress: [ ] Not started [ ] In progress [ ] Completed
 
-15. Harden Content Security Policy (CSP) (5 points)
-Description: tauri.conf.json currently has "csp": null. This leaves the app vulnerable to XSS if external content is loaded.
-Key Files: tauri.conf.json
-Steps:
-Define a strict CSP string (default-src 'self'; style-src 'unsafe-inline'; ...).
-Allow only necessary external domains (e.g., youtube.com for embeds).
-Test that usage of local assets and external resources still works.
-Validation: App functions correctly with CSP enabled; browser console shows no CSP violations.
-Progress: [ ] Not started [ ] In progress [ ] Completed
+15. Harden Content Security Policy (CSP) (5 points) — COMPLETED
+Description: Replaced "csp": null in tauri.conf.json with a strict policy: default-src 'self' customprotocol: asset:, script-src 'self' (no unsafe-inline, eval, data:, or blob:), explicit allowlists for Google Fonts, YouTube embeds/thumbnails, local Ollama, and Supabase, plus object-src 'none', base-uri 'self', form-action 'self'.
+Key Files: src-tauri/tauri.conf.json
+Validation: Production build and browser run with the injected CSP across all main views — zero CSP violations, inline script injection blocked, allowed fonts/images/embeds load correctly.
+Progress: [x] Completed
 
 16. Add Frontend Unit Tests (5 points)
 Description: No frontend tests exist. Critical logic in components and hooks is unverified.
