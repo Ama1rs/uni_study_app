@@ -27,9 +27,10 @@ dist-ssr
 target/
 **/target/
 
-# Tauri build outputs
+# Tauri build outputs & Gradle caches
 src-tauri/target/
 src-tauri/gen/
+.gradle/
 
 # System files
 .DS_Store
